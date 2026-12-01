@@ -1,0 +1,26 @@
+# Godot 4 cache
+.godot/
+
+# Export builds (single-file exe is over GitHub's 100MB limit)
+dist/
+exports/
+*.exe
+*.pck
+*.apk
+*.aab
+
+# Generated / tooling
+export.cfg
+*.translation
+.mono/
+data_*/
+.sconsign.dblite
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+.vscode/
+.idea/
