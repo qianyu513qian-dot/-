@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="20" fill="#3b2a1a"/>
+  <rect x="8" y="8" width="112" height="112" rx="16" fill="#5a3f26"/>
+  <!-- beer mug -->
+  <rect x="42" y="38" width="34" height="44" rx="5" fill="#e8c06a"/>
+  <rect x="42" y="38" width="34" height="12" rx="5" fill="#f5e6c4"/>
+  <rect x="76" y="50" width="10" height="20" rx="5" fill="none" stroke="#e8c06a" stroke-width="6"/>
+  <!-- sword -->
+  <g transform="rotate(45 88 88)">
+    <rect x="84" y="52" width="8" height="52" rx="3" fill="#c9c9c9"/>
+    <rect x="74" y="98" width="28" height="7" rx="3" fill="#8a6a3a"/>
+    <rect x="84" y="104" width="8" height="12" rx="3" fill="#6b4f2a"/>
+  </g>
+</svg>

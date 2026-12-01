@@ -1,0 +1,732 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0mm4xg1ld2tq"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Texture2D" path="res://textures/guild_hall_bg.png" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/loot_inspect_view.gd" id="7_lootview"]
+[ext_resource type="Script" path="res://scripts/tavern_service_view.gd" id="8_serviceview"]
+
+[sub_resource type="StyleBoxFlat" id="PaperStyle"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0.91, 0.86, 0.75, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.54, 0.48, 0.37, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Background" type="TextureRect" parent="."]
+texture = ExtResource("2_bg")
+position = Vector2(0, 0)
+size = Vector2(1280, 720)
+stretch_mode = 6
+
+[node name="Markers" type="Node2D" parent="."]
+
+[node name="BoardMarker" type="Line2D" parent="Markers"]
+position = Vector2(50, 273)
+points = PackedVector2Array(0, 0, 177, 0, 177, 133, 0, 133)
+width = 2.0
+default_color = Color(0.88, 0.7, 0.33, 0.5)
+antialiased = true
+closed = true
+
+[node name="CounterMarker" type="Line2D" parent="Markers"]
+visible = false
+position = Vector2(300, 430)
+points = PackedVector2Array(0, 0, 200, 0, 200, 110, 0, 110)
+width = 2.0
+default_color = Color(0.88, 0.7, 0.33, 0.6)
+antialiased = true
+closed = true
+
+[node name="SeatMarker1" type="Line2D" parent="Markers"]
+visible = false
+position = Vector2(695, 450)
+points = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
+width = 2.0
+default_color = Color(0.88, 0.7, 0.33, 0.6)
+antialiased = true
+closed = true
+
+[node name="SeatMarker2" type="Line2D" parent="Markers"]
+visible = false
+position = Vector2(881, 453)
+points = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
+width = 2.0
+default_color = Color(0.88, 0.7, 0.33, 0.6)
+antialiased = true
+closed = true
+
+[node name="SeatMarker3" type="Line2D" parent="Markers"]
+visible = false
+position = Vector2(1064, 450)
+points = PackedVector2Array(0, 0, 50, 0, 50, 50, 0, 50)
+width = 2.0
+default_color = Color(0.88, 0.7, 0.33, 0.6)
+antialiased = true
+closed = true
+
+[node name="WaitMarker1" type="Line2D" parent="Markers"]
+position = Vector2(498, 552)
+points = PackedVector2Array(0, -40, 44, -40, 44, 0, 0, 0)
+width = 2.0
+default_color = Color(0.72, 0.62, 0.38, 0.55)
+antialiased = true
+closed = true
+
+[node name="WaitMarker2" type="Line2D" parent="Markers"]
+position = Vector2(566, 556)
+points = PackedVector2Array(0, -40, 44, -40, 44, 0, 0, 0)
+width = 2.0
+default_color = Color(0.72, 0.62, 0.38, 0.55)
+antialiased = true
+closed = true
+
+[node name="WaitMarker3" type="Line2D" parent="Markers"]
+position = Vector2(634, 550)
+points = PackedVector2Array(0, -40, 44, -40, 44, 0, 0, 0)
+width = 2.0
+default_color = Color(0.72, 0.62, 0.38, 0.55)
+antialiased = true
+closed = true
+
+[node name="WaitMarker4" type="Line2D" parent="Markers"]
+position = Vector2(498, 610)
+points = PackedVector2Array(0, -40, 44, -40, 44, 0, 0, 0)
+width = 2.0
+default_color = Color(0.72, 0.62, 0.38, 0.45)
+antialiased = true
+closed = true
+
+[node name="WaitMarker5" type="Line2D" parent="Markers"]
+position = Vector2(566, 614)
+points = PackedVector2Array(0, -40, 44, -40, 44, 0, 0, 0)
+width = 2.0
+default_color = Color(0.72, 0.62, 0.38, 0.45)
+antialiased = true
+closed = true
+
+[node name="WaitMarker6" type="Line2D" parent="Markers"]
+position = Vector2(634, 608)
+points = PackedVector2Array(0, -40, 44, -40, 44, 0, 0, 0)
+width = 2.0
+default_color = Color(0.72, 0.62, 0.38, 0.45)
+antialiased = true
+closed = true
+
+[node name="WaitLabel" type="Label" parent="Markers"]
+position = Vector2(498, 588)
+text = "等待队友位"
+theme_override_colors/font_color = Color(0.78, 0.68, 0.45, 0.8)
+theme_override_font_sizes/font_size = 12
+
+[node name="Floor" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Dim" type="ColorRect" parent="UI"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+color = Color(0.05, 0.03, 0.01, 0.45)
+
+[node name="TopBar" type="PanelContainer" parent="UI"]
+position = Vector2(16, 8)
+custom_minimum_size = Vector2(1248, 64)
+
+[node name="VBox" type="VBoxContainer" parent="UI/TopBar"]
+theme_override_constants/separation = 4
+
+[node name="RowTop" type="HBoxContainer" parent="UI/TopBar/VBox"]
+theme_override_constants/separation = 10
+
+[node name="DayLabel" type="Label" parent="UI/TopBar/VBox/RowTop"]
+theme_override_font_sizes/font_size = 18
+text = "第 1 天"
+
+[node name="ClockLabel" type="Label" parent="UI/TopBar/VBox/RowTop"]
+theme_override_font_sizes/font_size = 15
+text = "10:00"
+
+[node name="TimeBar" type="ProgressBar" parent="UI/TopBar/VBox/RowTop"]
+custom_minimum_size = Vector2(120, 16)
+size_flags_vertical = 4
+max_value = 10.0
+value = 0.0
+show_percentage = false
+
+[node name="TickStop" type="ColorRect" parent="UI/TopBar/VBox/RowTop/TimeBar"]
+anchors_preset = 0
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = 2.0
+offset_bottom = -2.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.9, 0.78, 0.6)
+
+[node name="TickSpawn" type="ColorRect" parent="UI/TopBar/VBox/RowTop/TimeBar"]
+anchors_preset = 0
+anchor_left = 0.85
+anchor_top = 0.0
+anchor_right = 0.85
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+offset_top = 2.0
+offset_bottom = -2.0
+mouse_filter = 2
+color = Color(0.95, 0.9, 0.78, 0.45)
+
+[node name="MoneyLabel" type="Label" parent="UI/TopBar/VBox/RowTop"]
+theme_override_font_sizes/font_size = 18
+text = "💰 100 G"
+
+[node name="IncomeLabel" type="Label" parent="UI/TopBar/VBox/RowTop"]
+visible = false
+theme_override_font_sizes/font_size = 15
+text = "今日 +0 G"
+
+[node name="RepLabel" type="Label" parent="UI/TopBar/VBox/RowTop"]
+visible = false
+theme_override_font_sizes/font_size = 15
+text = "★ 50 街边小馆"
+
+[node name="StockLabel" type="Label" parent="UI/TopBar/VBox/RowTop"]
+visible = false
+theme_override_font_sizes/font_size = 15
+text = "🍺10 🍖6"
+
+[node name="ShopLabel" type="Label" parent="UI/TopBar/VBox/RowTop"]
+theme_override_font_sizes/font_size = 15
+text = "🏛 见习"
+
+[node name="RowBtns" type="HBoxContainer" parent="UI/TopBar/VBox"]
+theme_override_constants/separation = 8
+
+[node name="BoardButton" type="Button" parent="UI/TopBar/VBox/RowBtns"]
+size_flags_vertical = 4
+text = "📋 委托板"
+
+[node name="StockButton" type="Button" parent="UI/TopBar/VBox/RowBtns"]
+size_flags_vertical = 4
+text = "🛒 进货"
+
+[node name="LoreButton" type="Button" parent="UI/TopBar/VBox/RowBtns"]
+size_flags_vertical = 4
+text = "📖 见闻"
+
+[node name="RenovButton" type="Button" parent="UI/TopBar/VBox/RowBtns"]
+size_flags_vertical = 4
+text = "🔨 改建"
+
+[node name="MuteButton" type="Button" parent="UI/TopBar/VBox/RowBtns"]
+size_flags_vertical = 4
+text = "🔊"
+
+[node name="RenovPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -150.0
+offset_right = 230.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(460, 300)
+
+[node name="RenovBox" type="VBoxContainer" parent="UI/RenovPanel"]
+theme_override_constants/separation = 10
+
+[node name="RenovTitle" type="Label" parent="UI/RenovPanel/RenovBox"]
+theme_override_font_sizes/font_size = 20
+text = "🔨 店面改建与升阶"
+
+[node name="RenovInfo" type="Label" parent="UI/RenovPanel/RenovBox"]
+custom_minimum_size = Vector2(420, 0)
+autowrap_mode = 1
+text = "改建"
+
+[node name="RenovBuyBtn" type="Button" parent="UI/RenovPanel/RenovBox"]
+theme_type_variation = &"PrimaryButton"
+text = "支付改建费用"
+
+[node name="RenovClose" type="Button" parent="UI/RenovPanel/RenovBox"]
+text = "关闭"
+
+[node name="BottomLog" type="PanelContainer" parent="UI"]
+position = Vector2(10, 630)
+custom_minimum_size = Vector2(630, 80)
+
+[node name="LogText" type="RichTextLabel" parent="UI/BottomLog"]
+bbcode_enabled = true
+scroll_following = true
+
+[node name="AdvPanel" type="PanelContainer" parent="UI"]
+visible = false
+position = Vector2(880, 90)
+custom_minimum_size = Vector2(380, 360)
+
+[node name="AdvBox" type="VBoxContainer" parent="UI/AdvPanel"]
+theme_override_constants/separation = 10
+
+[node name="AdvTitle" type="Label" parent="UI/AdvPanel/AdvBox"]
+theme_override_font_sizes/font_size = 20
+text = "冒险者"
+
+[node name="AdvInfo" type="Label" parent="UI/AdvPanel/AdvBox"]
+custom_minimum_size = Vector2(340, 0)
+autowrap_mode = 1
+text = "信息"
+
+[node name="AdvBtnBoard" type="Button" parent="UI/AdvPanel/AdvBox"]
+theme_type_variation = &"PrimaryButton"
+text = "查看委托板（派发委托）"
+
+[node name="AdvBtnOther" type="Button" parent="UI/AdvPanel/AdvBox"]
+text = "另荐一张告示"
+
+[node name="AdvBtnWait" type="Button" parent="UI/AdvPanel/AdvBox"]
+text = "暂缓（1 小时内不催）"
+
+[node name="AdvBtnTavern" type="Button" parent="UI/AdvPanel/AdvBox"]
+text = "请去酒馆先喝一杯"
+
+[node name="AdvBtnClose" type="Button" parent="UI/AdvPanel/AdvBox"]
+text = "关闭"
+
+[node name="BoardPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -250.0
+offset_right = 280.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(560, 500)
+
+[node name="BoardBox" type="VBoxContainer" parent="UI/BoardPanel"]
+theme_override_constants/separation = 8
+
+[node name="BoardTitle" type="Label" parent="UI/BoardPanel/BoardBox"]
+theme_override_font_sizes/font_size = 20
+text = "📋 委托板"
+
+[node name="BoardHint" type="Label" parent="UI/BoardPanel/BoardBox"]
+custom_minimum_size = Vector2(520, 0)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 1
+text = "提示"
+
+[node name="BoardScroll" type="ScrollContainer" parent="UI/BoardPanel/BoardBox"]
+size_flags_vertical = 3
+
+[node name="BoardList" type="VBoxContainer" parent="UI/BoardPanel/BoardBox/BoardScroll"]
+theme_override_constants/separation = 8
+size_flags_horizontal = 3
+
+[node name="BoardClose" type="Button" parent="UI/BoardPanel/BoardBox"]
+text = "关闭委托板"
+
+[node name="LootPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -460.0
+offset_top = -220.0
+offset_right = 460.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(920, 440)
+
+[node name="LootBox" type="VBoxContainer" parent="UI/LootPanel"]
+theme_override_constants/separation = 10
+
+[node name="LootTitle" type="Label" parent="UI/LootPanel/LootBox"]
+theme_override_font_sizes/font_size = 20
+text = "战利品验收"
+
+[node name="LootRow" type="HBoxContainer" parent="UI/LootPanel/LootBox"]
+theme_override_constants/separation = 12
+
+[node name="LootView" type="Control" parent="UI/LootPanel/LootBox/LootRow"]
+custom_minimum_size = Vector2(340, 280)
+script = ExtResource("7_lootview")
+
+[node name="LootSide" type="Control" parent="UI/LootPanel/LootBox/LootRow"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LootSay" type="Label" parent="UI/LootPanel/LootBox/LootRow/LootSide"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23, 0.17, 0.11, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("PaperStyle")
+autowrap_mode = 1
+text = "对方说辞"
+
+[node name="LootDesc" type="Label" parent="UI/LootPanel/LootBox/LootRow/LootSide"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 104.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23, 0.17, 0.11, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("PaperStyle")
+autowrap_mode = 1
+text = "描述"
+
+[node name="BookPage" type="RichTextLabel" parent="UI/LootPanel/LootBox/LootRow/LootSide"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.23, 0.17, 0.11, 1)
+theme_override_styles/normal = SubResource("PaperStyle")
+theme_override_styles/focus = SubResource("PaperStyle")
+bbcode_enabled = true
+text = "手册"
+
+[node name="LootTools" type="HBoxContainer" parent="UI/LootPanel/LootBox"]
+theme_override_constants/separation = 8
+
+[node name="ScaleBtn" type="Button" parent="UI/LootPanel/LootBox/LootTools"]
+size_flags_horizontal = 3
+text = "⚖ 上秤"
+
+[node name="LensBtn" type="Button" parent="UI/LootPanel/LootBox/LootTools"]
+size_flags_horizontal = 3
+text = "🔍 放大镜"
+
+[node name="FlameBtn" type="Button" parent="UI/LootPanel/LootBox/LootTools"]
+size_flags_horizontal = 3
+text = "🔥 火烛（按住）"
+
+[node name="ManualBtn" type="Button" parent="UI/LootPanel/LootBox/LootTools"]
+size_flags_horizontal = 3
+text = "📚 手册"
+
+[node name="LootBtn" type="Button" parent="UI/LootPanel/LootBox"]
+theme_type_variation = &"PrimaryButton"
+text = "收下战利品"
+
+[node name="LootClose" type="Button" parent="UI/LootPanel/LootBox"]
+text = "拒收（原物退还）"
+
+[node name="ResultRow" type="HBoxContainer" parent="UI/LootPanel/LootBox"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="SellBtn" type="Button" parent="UI/LootPanel/LootBox/ResultRow"]
+theme_type_variation = &"PrimaryButton"
+size_flags_horizontal = 3
+text = "💰 马上变卖"
+
+[node name="StoreBtn" type="Button" parent="UI/LootPanel/LootBox/ResultRow"]
+size_flags_horizontal = 3
+text = "📦 入库待涨"
+
+[node name="KitchenBtn" type="Button" parent="UI/LootPanel/LootBox/ResultRow"]
+size_flags_horizontal = 3
+text = "🍲 送厨"
+
+[node name="ArchiveBtn" type="Button" parent="UI/LootPanel/LootBox/ResultRow"]
+size_flags_horizontal = 3
+text = "📚 留一份进册"
+
+[node name="ReportPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -180.0
+offset_right = 270.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(540, 360)
+
+[node name="ReportBox" type="VBoxContainer" parent="UI/ReportPanel"]
+theme_override_constants/separation = 12
+
+[node name="ReportTitle" type="Label" parent="UI/ReportPanel/ReportBox"]
+theme_override_font_sizes/font_size = 20
+text = "今日打烊"
+
+[node name="ReportBody" type="Label" parent="UI/ReportPanel/ReportBox"]
+custom_minimum_size = Vector2(490, 0)
+autowrap_mode = 1
+text = "报表"
+
+[node name="ReportMenuRow" type="HBoxContainer" parent="UI/ReportPanel/ReportBox"]
+
+[node name="ReportMenuBtn" type="Button" parent="UI/ReportPanel/ReportBox/ReportMenuRow"]
+size_flags_horizontal = 3
+text = "🍱 今日菜单"
+
+[node name="ReportBtn" type="Button" parent="UI/ReportPanel/ReportBox"]
+theme_type_variation = &"PrimaryButton"
+text = "开始新的一天"
+
+[node name="StockPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -200.0
+offset_right = 230.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(460, 400)
+
+[node name="StockBox" type="VBoxContainer" parent="UI/StockPanel"]
+theme_override_constants/separation = 10
+
+[node name="StockTitle" type="Label" parent="UI/StockPanel/StockBox"]
+theme_override_font_sizes/font_size = 20
+text = "🛒 酒馆进货"
+
+[node name="StockInfo" type="Label" parent="UI/StockPanel/StockBox"]
+custom_minimum_size = Vector2(380, 0)
+autowrap_mode = 1
+text = "库存"
+
+[node name="BuyRow" type="HBoxContainer" parent="UI/StockPanel/StockBox"]
+theme_override_constants/separation = 10
+
+[node name="BuyAleBtn" type="Button" parent="UI/StockPanel/StockBox/BuyRow"]
+size_flags_horizontal = 3
+text = "🍺 麦酒 +5"
+
+[node name="BuyMeatBtn" type="Button" parent="UI/StockPanel/StockBox/BuyRow"]
+size_flags_horizontal = 3
+text = "🍖 烤肉 +3"
+
+[node name="StorageInfo" type="Label" parent="UI/StockPanel/StockBox"]
+custom_minimum_size = Vector2(420, 0)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 1
+text = "库房（0/8）"
+
+[node name="StorageScroll" type="ScrollContainer" parent="UI/StockPanel/StockBox"]
+custom_minimum_size = Vector2(420, 150)
+size_flags_vertical = 3
+
+[node name="StorageList" type="VBoxContainer" parent="UI/StockPanel/StockBox/StorageScroll"]
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="StockClose" type="Button" parent="UI/StockPanel/StockBox"]
+text = "关闭"
+
+[node name="LorePanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -275.0
+offset_right = 310.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(620, 550)
+
+[node name="LoreBox" type="VBoxContainer" parent="UI/LorePanel"]
+theme_override_constants/separation = 8
+
+[node name="LoreTitle" type="Label" parent="UI/LorePanel/LoreBox"]
+theme_override_font_sizes/font_size = 20
+text = "📖 世界见闻"
+
+[node name="LoreHint" type="Label" parent="UI/LorePanel/LoreBox"]
+custom_minimum_size = Vector2(580, 0)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 1
+text = "已记录 0 则"
+
+[node name="LoreFilter" type="HBoxContainer" parent="UI/LorePanel/LoreBox"]
+theme_override_constants/separation = 6
+
+[node name="LoreScroll" type="ScrollContainer" parent="UI/LorePanel/LoreBox"]
+custom_minimum_size = Vector2(580, 200)
+size_flags_vertical = 3
+
+[node name="LoreList" type="VBoxContainer" parent="UI/LorePanel/LoreBox/LoreScroll"]
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="LoreDetail" type="Label" parent="UI/LorePanel/LoreBox"]
+custom_minimum_size = Vector2(580, 140)
+autowrap_mode = 3
+text = "从左侧点开一则见闻。"
+
+[node name="IntelActionRow" type="HBoxContainer" parent="UI/LorePanel/LoreBox"]
+visible = false
+theme_override_constants/separation = 8
+
+[node name="IntelPostBtn" type="Button" parent="UI/LorePanel/LoreBox/IntelActionRow"]
+size_flags_horizontal = 3
+text = "📢 公开上板"
+
+[node name="IntelSellBtn" type="Button" parent="UI/LorePanel/LoreBox/IntelActionRow"]
+size_flags_horizontal = 3
+text = "💰 私下卖出"
+
+[node name="IntelHoldBtn" type="Button" parent="UI/LorePanel/LoreBox/IntelActionRow"]
+size_flags_horizontal = 3
+text = "🤐 压住"
+
+[node name="LoreClose" type="Button" parent="UI/LorePanel/LoreBox"]
+text = "关闭见闻录"
+
+[node name="MenuPanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -220.0
+offset_right = 280.0
+offset_bottom = 220.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(560, 440)
+
+[node name="MenuBox" type="VBoxContainer" parent="UI/MenuPanel"]
+theme_override_constants/separation = 10
+
+[node name="MenuTitle" type="Label" parent="UI/MenuPanel/MenuBox"]
+theme_override_font_sizes/font_size = 20
+text = "🍱 今日菜单与定价"
+
+[node name="PriceRow" type="HBoxContainer" parent="UI/MenuPanel/MenuBox"]
+theme_override_constants/separation = 8
+
+[node name="MenuScroll" type="ScrollContainer" parent="UI/MenuPanel/MenuBox"]
+size_flags_vertical = 3
+
+[node name="MenuList" type="VBoxContainer" parent="UI/MenuPanel/MenuBox/MenuScroll"]
+theme_override_constants/separation = 6
+size_flags_horizontal = 3
+
+[node name="MenuMaterials" type="Label" parent="UI/MenuPanel/MenuBox"]
+custom_minimum_size = Vector2(520, 0)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 1
+text = "材料"
+
+[node name="MenuCloseBtn" type="Button" parent="UI/MenuPanel/MenuBox"]
+theme_type_variation = &"PrimaryButton"
+text = "挂好菜单"
+
+[node name="ServicePanel" type="PanelContainer" parent="UI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -210.0
+offset_right = 260.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(520, 420)
+
+[node name="ServiceBox" type="VBoxContainer" parent="UI/ServicePanel"]
+theme_override_constants/separation = 10
+
+[node name="ServiceTitle" type="Label" parent="UI/ServicePanel/ServiceBox"]
+theme_override_font_sizes/font_size = 20
+text = "出餐"
+
+[node name="ServiceRow" type="HBoxContainer" parent="UI/ServicePanel/ServiceBox"]
+
+[node name="ServiceView" type="Control" parent="UI/ServicePanel/ServiceBox/ServiceRow"]
+custom_minimum_size = Vector2(480, 220)
+size_flags_horizontal = 3
+script = ExtResource("8_serviceview")
+
+[node name="ServiceHint" type="Label" parent="UI/ServicePanel/ServiceBox"]
+custom_minimum_size = Vector2(480, 0)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 1
+text = "提示"
+
+[node name="ServiceBtns" type="HBoxContainer" parent="UI/ServicePanel/ServiceBox"]
+theme_override_constants/separation = 8
+
+[node name="PourBtn" type="Button" parent="UI/ServicePanel/ServiceBox/ServiceBtns"]
+size_flags_horizontal = 3
+text = "🍺 倾倒（按住）"
+
+[node name="FlipBtn" type="Button" parent="UI/ServicePanel/ServiceBox/ServiceBtns"]
+size_flags_horizontal = 3
+text = "🍖 翻面"
+
+[node name="ServeBtn" type="Button" parent="UI/ServicePanel/ServiceBox/ServiceBtns"]
+theme_type_variation = &"PrimaryButton"
+size_flags_horizontal = 3
+text = "端上去"
+
+[node name="QuickServeBtn" type="Button" parent="UI/ServicePanel/ServiceBox/ServiceBtns"]
+size_flags_horizontal = 3
+text = "熟练出餐"
+
+[node name="ServiceBackBtn" type="Button" parent="UI/ServicePanel/ServiceBox/ServiceBtns"]
+text = "先放放"
